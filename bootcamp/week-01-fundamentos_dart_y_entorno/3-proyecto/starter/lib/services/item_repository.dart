@@ -15,9 +15,42 @@ class ItemRepository {
   Future<List<Item>> fetchItems() {
     return Future.delayed(const Duration(milliseconds: 300), () {
       // TODO: Reemplaza esta lista de ejemplo por elementos de tu dominio.
+      //
+      // --- Implementación del aprendiz (Jose Luis Guerrero Mosquera) ---
+      // Dominio: Universidad privada -> catálogo de cursos (courses).
       return <Item>[
-        Item(id: 'item_001', name: 'Elemento de ejemplo 1', createdAt: DateTime.now()),
-        Item(id: 'item_002', name: 'Elemento de ejemplo 2', createdAt: DateTime.now()),
+        Item(
+          id: 'course_001',
+          name: 'Estructuras de Datos',
+          createdAt: DateTime(2024, 1, 22),
+          professor: 'Marcela Rojas Duarte',
+          credits: 4,
+          program: 'Ingeniería de Sistemas',
+        ),
+        Item(
+          id: 'course_002',
+          name: 'Contabilidad Financiera',
+          createdAt: DateTime(2024, 2, 10),
+          professor: 'Hernán Salazar Peña',
+          credits: 3,
+          program: 'Contaduría Pública',
+        ),
+        Item(
+          id: 'course_003',
+          name: 'Derecho Constitucional',
+          createdAt: DateTime(2024, 3, 5),
+          professor: 'Adriana Bustos Lemus',
+          credits: 3,
+          program: 'Derecho',
+        ),
+        Item(
+          id: 'course_004',
+          name: 'Bases de Datos',
+          createdAt: DateTime(2024, 4, 18),
+          professor: 'Camilo Andrés Rincón',
+          credits: 4,
+          program: 'Ingeniería de Sistemas',
+        ),
       ];
     });
   }
@@ -29,6 +62,12 @@ class ItemRepository {
   Future<Item?> findById(String id) async {
     // TODO: usa fetchItems(), luego busca el elemento con ese id.
     // Pista: List.where + firstOrNull, o un for con early return.
-    throw UnimplementedError('findById no implementado');
+    //
+    // --- Implementación del aprendiz (Jose Luis Guerrero Mosquera) ---
+    final items = await fetchItems();
+    for (final item in items) {
+      if (item.id == id) return item;
+    }
+    return null;
   }
 }
